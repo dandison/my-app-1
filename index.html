@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Booking App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      background: #f4f4f9;
+    }
+    h1 {
+      color: #333;
+    }
+    .booking-form {
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      max-width: 400px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    button {
+      background: #0078d7;
+      color: white;
+      border: none;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+    button:hover {
+      background: #005fa3;
+    }
+    .confirmation {
+      margin-top: 20px;
+      padding: 15px;
+      background: #e6ffe6;
+      border: 1px solid #b2d8b2;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Booking App</h1>
+  <div class="booking-form">
+    <label for="name">Your Name</label>
+    <input type="text" id="name" placeholder="Enter your name">
+
+    <label for="service">Select Service</label>
+    <select id="service">
+      <option value="Haircut">Haircut</option>
+      <option value="Massage">Massage</option>
+      <option value="Consultation">Consultation</option>
+    </select>
+
+    <label for="date">Choose Date</label>
+    <input type="date" id="date">
+
+    <label for="time">Choose Time</label>
+    <input type="time" id="time">
+
+    <button onclick="bookAppointment()">Book Now</button>
+
+    <div id="confirmation" class="confirmation" style="display:none;"></div>
+  </div>
+
+  <script>
+    function bookAppointment() {
+      const name = document.getElementById('name').value;
+      const service = document.getElementById('service').value;
+      const date = document.getElementById('date').value;
+      const time = document.getElementById('time').value;
+
+      if (!name || !date || !time) {
+        alert("Please fill in all fields!");
+        return;
+      }
+
+      const confirmation = document.getElementById('confirmation');
+      confirmation.style.display = 'block';
+      confirmation.innerHTML = `
+        ✅ Booking Confirmed! <br>
+        <strong>Name:</strong> ${name} <br>
+        <strong>Service:</strong> ${service} <br>
+        <strong>Date:</strong> ${date} <br>
+        <strong>Time:</strong> ${time}
+      `;
+    }
+  </script>
+</body>
+</html>
